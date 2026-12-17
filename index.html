@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รีวิวของดี ใช้จริง | Review Shop</title>
+<meta name="description" content="รีวิวสินค้าที่ใช้จริง พร้อมลิงก์ซื้อใน Shopee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff7f2;--card:#fff;--ink:#222;--muted:#777;--accent:#ee4d2d;--accent2:#ff7337;--line:#f0e2da}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Prompt',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:36px 20px 28px;text-align:center}
+  header h1{font-size:1.7rem;font-weight:700}
+  header p{opacity:.95;margin-top:4px}
+  .social{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .social a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.8);padding:6px 16px;border-radius:999px;font-size:.9rem}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:16px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .filters button{flex:none;font:inherit;border:1.5px solid var(--line);background:#fff;padding:6px 16px;border-radius:999px;cursor:pointer}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  main{max-width:960px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f3f3f3}
+  .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{align-self:flex-start;font-size:.75rem;background:#ffe9e3;color:var(--accent);padding:2px 10px;border-radius:999px}
+  .card h2{font-size:1.1rem;font-weight:600;line-height:1.4}
+  .stars{color:#f5a623;letter-spacing:2px}
+  .review{color:#444;font-size:.95rem}
+  .pros{font-size:.9rem;color:var(--muted)}
+  .pros li{list-style:none}
+  .price{font-weight:700;color:var(--accent);font-size:1.15rem}
+  .btns{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+  .btn{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-weight:600}
+  .buy{background:var(--accent);color:#fff}
+  .vid{background:#111;color:#fff;flex:0 0 auto;padding:11px 14px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:24px 20px 40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛍️ รีวิวของดี ใช้จริง</h1>
+  <p>รวมของที่ลองใช้เองแล้วชอบ กดซื้อใน Shopee ได้เลย</p>
+  <div class="social">
+    <a href="#" id="tiktok">🎵 TikTok</a>
+    <a href="#" id="facebook">📘 Facebook</a>
+  </div>
+</header>
+
+<nav class="filters" id="filters"></nav>
+<main id="list"></main>
+
+<footer>
+  เว็บนี้มีลิงก์ Shopee Affiliate หากซื้อผ่านลิงก์ เราจะได้รับค่าคอมมิชชันเล็กน้อย โดยราคาสำหรับคุณเท่าเดิม 🙏
+</footer>
+
+<script>
+/* ===== ตั้งค่าลิงก์โซเชียล ===== */
+const SOCIAL = {
+  tiktok: "#",
+  facebook: "#"
+};
+
+/* ===== รายการสินค้า (เพิ่ม/แก้ไขตรงนี้) =====
+   link  = ลิงก์ Shopee Affiliate
+   video = ลิงก์คลิปรีวิว TikTok (ไม่มีให้ใส่ "") */
+const PRODUCTS = [
+  {
+    name: "ตัวอย่างสินค้า 1 – พัดลมพกพา",
+    category: "ของใช้",
+    image: "https://placehold.co/600x600/ffe9e3/ee4d2d?text=Product+1",
+    rating: 5,
+    price: "฿199",
+    review: "ลมแรงเกินขนาด ชาร์จทีเดียวใช้ได้ทั้งวัน พกง่าย",
+    pros: ["ลมแรง", "แบตอึด", "เสียงเบา"],
+    link: "#",
+    video: ""
+  },
+  {
+    name: "ตัวอย่างสินค้า 2 – เซรั่มหน้าใส",
+    category: "ความงาม",
+    image: "https://placehold.co/600x600/ffe9e3/ee4d2d?text=Product+2",
+    rating: 4,
+    price: "฿289",
+    review: "เนื้อบางเบา ซึมไว ใช้ 2 สัปดาห์หน้าดูสดใสขึ้น",
+    pros: ["ซึมไว", "ไม่เหนียว"],
+    link: "#",
+    video: ""
+  },
+  {
+    name: "ตัวอย่างสินค้า 3 – หูฟังไร้สาย",
+    category: "ไอที",
+    image: "https://placehold.co/600x600/ffe9e3/ee4d2d?text=Product+3",
+    rating: 5,
+    price: "฿459",
+    review: "เสียงดีเกินราคา ต่อบลูทูธไว ใส่สบาย",
+    pros: ["เสียงดี", "ราคาคุ้ม"],
+    link: "#",
+    video: ""
+  }
+];
+
+/* ===== ส่วนแสดงผล (ไม่ต้องแก้) ===== */
+document.getElementById("tiktok").href = SOCIAL.tiktok;
+document.getElementById("facebook").href = SOCIAL.facebook;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cats = ["ทั้งหมด", ...new Set(PRODUCTS.map(p => p.category))];
+let current = "ทั้งหมด";
+
+function renderFilters(){
+  document.getElementById("filters").innerHTML = cats.map(c =>
+    `<button class="${c===current?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b =>
+    b.onclick = () => { current = b.dataset.c; renderFilters(); renderList(); });
+}
+
+function renderList(){
+  const items = PRODUCTS.filter(p => current==="ทั้งหมด" || p.category===current);
+  document.getElementById("list").innerHTML = items.map(p => `
+    <article class="card">
+      <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">
+      <div class="body">
+        <span class="tag">${esc(p.category)}</span>
+        <h2>${esc(p.name)}</h2>
+        <div class="stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</div>
+        <p class="review">${esc(p.review)}</p>
+        <ul class="pros">${p.pros.map(x=>`<li>✅ ${esc(x)}</li>`).join("")}</ul>
+        <div class="price">${esc(p.price)}</div>
+        <div class="btns">
+          <a class="btn buy" href="${esc(p.link)}" target="_blank" rel="nofollow sponsored noopener">🛒 ซื้อใน Shopee</a>
+          ${p.video ? `<a class="btn vid" href="${esc(p.video)}" target="_blank" rel="noopener">▶ คลิป</a>` : ""}
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+renderFilters();
+renderList();
+</script>
+</body>
+</html>
