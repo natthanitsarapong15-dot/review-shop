@@ -64,7 +64,8 @@ const SOCIAL = {
 
 /* ===== รายการสินค้า (เพิ่ม/แก้ไขตรงนี้) =====
    link  = ลิงก์ Shopee Affiliate
-   video = ลิงก์คลิปรีวิว TikTok (ไม่มีให้ใส่ "") */
+   video = ลิงก์คลิปรีวิว TikTok (ไม่มีให้ใส่ "")
+   shop  = ชื่อร้านบนปุ่มซื้อ (ไม่ใส่ = Shopee) */
 const PRODUCTS = [
   {
     name: "SRICHAND Bare to Perfect Translucent Powder Gen3 แป้งฝุ่นอัดแข็ง 10 g",
@@ -76,6 +77,19 @@ const PRODUCTS = [
     review: "💜 ผิวหน้าเนียนใส ไม่เป็นคราบ ไม่วอก! เนื้อบางเบา คุมมันยาวนาน ผิวดูเรียบเนียนเหมือนมีฟิลเตอร์",
     pros: ["เนื้อบางเบา", "คุมมันยาวนาน", "ไม่เป็นคราบ ไม่วอก"],
     link: "https://s.shopee.co.th/8poCCnvJCb",
+    video: ""
+  },
+  {
+    name: "PAPA FEEL 577 PDRN Dark Spot Brightening Serum 50 ml (ผ่าน อย.)",
+    category: "ความงาม",
+    image: "images/papafeel-577.jpg",
+    rating: 4.8,
+    ratingCount: "",
+    price: "฿89",
+    review: "✨ PDRN + ไนอาซินาไมด์ + เรตินาล ในขวดเดียว เนื้อบางเบา ซึมไว ไม่เหนอะหนะ ช่วยให้ผิวดูกระจ่างใสขึ้น (มีเรตินาล แนะนำใช้ตอนกลางคืน และทากันแดดตอนเช้า)",
+    pros: ["PDRN + ไนอาซินาไมด์ + เรตินาล", "เนื้อบางเบา ซึมไว", "ผ่าน อย."],
+    link: "https://vt.tiktok.com/ZS9aUWeJdmxC8-IuIwr/",
+    shop: "TikTok Shop",
     video: ""
   }
 ];
@@ -108,7 +122,7 @@ function renderList(){
         <ul class="pros">${p.pros.map(x=>`<li>✅ ${esc(x)}</li>`).join("")}</ul>
         <div class="price">${esc(p.price)}</div>
         <div class="btns">
-          <a class="btn buy" href="${esc(p.link)}" target="_blank" rel="nofollow sponsored noopener">🛒 ซื้อใน Shopee</a>
+          <a class="btn buy" href="${esc(p.link)}" target="_blank" rel="nofollow sponsored noopener">🛒 ซื้อใน ${esc(p.shop || "Shopee")}</a>
           ${p.video ? `<a class="btn vid" href="${esc(p.video)}" target="_blank" rel="noopener">▶ คลิป</a>` : ""}
         </div>
       </div>
