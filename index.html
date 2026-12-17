@@ -66,36 +66,14 @@ const SOCIAL = {
    video = ลิงก์คลิปรีวิว TikTok (ไม่มีให้ใส่ "") */
 const PRODUCTS = [
   {
-    name: "ตัวอย่างสินค้า 1 – พัดลมพกพา",
-    category: "ของใช้",
-    image: "https://placehold.co/600x600/ffe9e3/ee4d2d?text=Product+1",
-    rating: 5,
-    price: "฿199",
-    review: "ลมแรงเกินขนาด ชาร์จทีเดียวใช้ได้ทั้งวัน พกง่าย",
-    pros: ["ลมแรง", "แบตอึด", "เสียงเบา"],
-    link: "#",
-    video: ""
-  },
-  {
-    name: "ตัวอย่างสินค้า 2 – เซรั่มหน้าใส",
+    name: "SRICHAND Bare to Perfect Translucent Powder Gen3 แป้งฝุ่นอัดแข็ง 10 g",
     category: "ความงาม",
-    image: "https://placehold.co/600x600/ffe9e3/ee4d2d?text=Product+2",
-    rating: 4,
-    price: "฿289",
-    review: "เนื้อบางเบา ซึมไว ใช้ 2 สัปดาห์หน้าดูสดใสขึ้น",
-    pros: ["ซึมไว", "ไม่เหนียว"],
-    link: "#",
-    video: ""
-  },
-  {
-    name: "ตัวอย่างสินค้า 3 – หูฟังไร้สาย",
-    category: "ไอที",
-    image: "https://placehold.co/600x600/ffe9e3/ee4d2d?text=Product+3",
-    rating: 5,
-    price: "฿459",
-    review: "เสียงดีเกินราคา ต่อบลูทูธไว ใส่สบาย",
-    pros: ["เสียงดี", "ราคาคุ้ม"],
-    link: "#",
+    image: "https://placehold.co/600x600/f3e8ff/7c3aed?text=SRICHAND%0ABare+to+Perfect",
+    rating: 0,
+    price: "฿112 – 278",
+    review: "💜 ผิวหน้าเนียนใส ไม่เป็นคราบ ไม่วอก! เนื้อบางเบา คุมมันยาวนาน ผิวดูเรียบเนียนเหมือนมีฟิลเตอร์",
+    pros: ["เนื้อบางเบา", "คุมมันยาวนาน", "ไม่เป็นคราบ ไม่วอก"],
+    link: "https://s.shopee.co.th/8poCCnvJCb",
     video: ""
   }
 ];
@@ -123,7 +101,7 @@ function renderList(){
       <div class="body">
         <span class="tag">${esc(p.category)}</span>
         <h2>${esc(p.name)}</h2>
-        <div class="stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</div>
+        ${p.rating ? `<div class="stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</div>` : ""}
         <p class="review">${esc(p.review)}</p>
         <ul class="pros">${p.pros.map(x=>`<li>✅ ${esc(x)}</li>`).join("")}</ul>
         <div class="price">${esc(p.price)}</div>
