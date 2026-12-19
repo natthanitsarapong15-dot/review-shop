@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>รู้ใจ ไรเดอร์</title>
+<meta name="claude:search" content="A Thai motorcycle accessory review shop page named Ru Jai Rider that lists items sold on TikTok Shop with photos, prices, short reviews and buy buttons linking to TikTok. Dark page with hot pink and cyan accents like TikTok's colours, product cards in a grid. Also called an affiliate review site or product showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0f);--ink:light-dark(#111,#f4f4f6);--soft:light-dark(#f3f3f5,#17171d);--mute:light-dark(#5b5b66,#a3a3ad);--pink:#fe2c55;--cyan:#25f4ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Prompt,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0b0b0f;color:#fff;padding:22px 0 30px;border-bottom:6px solid var(--pink);box-shadow:0 6px 0 var(--cyan)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:-5px 0 0 var(--cyan)}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:26px 0 10px;font-weight:800}
+header p{margin:0;color:#c9c9d1;max-width:60ch}
+</style>
+<header><div class="wrap">
+  <div class="brand"><span class="dot"></span>รีวิวของดี จาก TikTok Shop</div>
+  <h1>รู้ใจ ไรเดอร์</h1>
+  <p>ของที่พี่นัทคัดมารีวิว กดปุ่มแล้วไปสั่งใน TikTok Shop ได้เลย ราคาอาจเปลี่ยนตามโปรของร้าน เช็กราคาล่าสุดในแอปอีกครั้งนะคะ</p>
+</div></header>
+
+<style>
+main{padding:30px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.card{background:var(--soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:18px;line-height:1.3;margin:0}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.now{color:var(--pink);font-weight:800;font-size:26px}
+.was{color:var(--mute);text-decoration:line-through}
+.off{background:var(--pink);color:#fff;font-weight:600;font-size:13px;border-radius:6px;padding:1px 7px}
+.rev{color:var(--mute);margin:0}
+.pts{margin:0;padding-left:18px}
+.buy{margin-top:auto;display:block;text-align:center;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px;min-height:44px;box-shadow:3px 3px 0 var(--cyan)}
+.buy:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+</style>
+<main><div class="wrap"><div class="grid" id="list"></div></div></main>
+
+<style>
+footer{background:#0b0b0f;color:#a3a3ad;padding:22px 0;font-size:14px}
+</style>
+<footer><div class="wrap">รู้ใจ ไรเดอร์ · เว็บนี้มีลิงก์ Affiliate ถ้าสั่งผ่านลิงก์ พี่นัทจะได้ค่าคอมเล็กน้อย โดยราคาของคุณไม่เพิ่มขึ้น</div></footer>
+
+<script>
+{
+const products=[
+ {name:"MOTOTEC [Neo Lite] ที่จับมือถือสำหรับมอเตอร์ไซค์",img:"img/mototec-neo-lite.jpg",price:269,was:538,
+  review:"ที่จับมือถืออะลูมิเนียม ปลดล็อกเร็ว น้ำหนักเบา ปรับมุมได้ มี 4 แบบให้เลือก เหมาะกับไรเดอร์และคนขับมอไซค์ทุกวัน",
+  points:["ขาจับ 4 มุม ล็อกมือถือแน่น","ติดแฮนด์บาร์ได้","ปลดมือถือออกได้เร็ว"],
+  link:"https://vt.tiktok.com/ZS9aabtFvUV4r-09FAk/"},
+ {name:"MOTOTEC LITE Series ที่จับมือถือติดมอเตอร์ไซค์ แบบปลดล็อกเร็ว",img:"img/mototec-lite-series.jpg",price:409,was:818,
+  review:"รุ่น LITE Series ตัวอะลูมิเนียมสีดำ โลโก้ MOTOTEC บนแผ่นกลาง มี 4 แบบให้เลือก รีวิวร้านค้า 5 ดาวเป็นส่วนใหญ่ ส่งฟรีและเก็บเงินปลายทางได้",
+  points:["ขาจับ 4 มุม รับมือถือแน่น","ตัวรัดแฮนด์บาร์แบบวงแหวน","ปลดล็อกมือถือได้เร็ว"],
+  link:"https://vt.tiktok.com/ZS9aagjKVYu5D-UxTh8/"},
+ {name:"MOTOTEC [NEO Plus] Series ที่จับมือถือสำหรับมอเตอร์ไซค์",img:"img/mototec-neo-plus.jpg",price:399.73,was:978,
+  review:"รุ่นขายดีจากร้าน Mall รีวิวเฉลี่ย 4.9/5 จากกว่า 4,800 รีวิว ลูกค้าบอกว่าจับมือถือแน่นหนา วัสดุแข็งแรง ติดตั้งเองง่าย มีระบบช่วยกันสั่นสะเทือน มีให้เลือก 7 แบบ",
+  points:["จับมือถือแน่น ปลดล็อกเร็ว","ช่วยกันสั่นสะเทือน","อุปกรณ์ติดตั้งมาครบ"],
+  link:"https://vt.tiktok.com/ZS9aaguMuRGuu-GDO0x/"},
+ {name:"MOTOTEC [NEO Plus] Series ที่จับมือถือ ปลดล็อกเร็ว (ร้าน mototec_thailand)",img:"img/mototec-neo-plus.jpg",price:489,was:978,
+  review:"รุ่น NEO Plus จากร้าน mototec_thailand ปลดล็อกมือถือได้เร็ว มีให้เลือก 7 แบบ รีวิวร้านค้า 5 ดาวเป็นส่วนใหญ่ ส่งฟรีและเก็บเงินปลายทางได้",
+  points:["ปลดล็อกเร็ว","มี 7 แบบให้เลือก","เก็บเงินปลายทางได้"],
+  link:"https://vt.tiktok.com/ZS9aagvHhGYJy-KRysF/"},
+ {name:"MOTOTEC MT-BA03 Extension Bar บาร์เสริมยาวติดมอเตอร์ไซค์",img:"img/mototec-mt-ba03.jpg",price:375.2,was:918,
+  review:"บาร์เสริมสำหรับติดที่จับมือถือหรืออุปกรณ์เพิ่ม ปรับความยาวได้ 28-46 ซม. ขาสูง 6 ซม. ขายแล้วกว่า 12,000 ชิ้น รีวิว 4.9/5 จากกว่า 1,500 รีวิว ลูกค้าบอกว่าตรงปก ประกอบง่าย ติดตั้งเองได้",
+  points:["ปรับยาวได้ 28-46 ซม.","อุปกรณ์ติดตั้งมาครบ","เพิ่มพื้นที่ติดอุปกรณ์เสริม"],
+  link:"https://vt.tiktok.com/ZS9aapLfXJpLQ-PtRXM/"},
+ {name:"MOTOTEC MT-HB5 บาร์เสริมยาว หนา 22mm ยึดแกนกระจกมอเตอร์ไซค์",img:"img/mototec-mt-hb5.jpg",price:559,was:1118,
+  review:"บาร์เสริมทรงโค้งสีดำ หนา 22 มม. ยึดกับแกนกระจกมองข้างทั้งสองฝั่ง เพิ่มพื้นที่ติดที่จับมือถือหรืออุปกรณ์เสริม รีวิว 5.0/5 ส่งฟรีและเก็บเงินปลายทางได้",
+  points:["หนา 22 มม. แข็งแรง","ยึดแกนกระจกทั้งสองข้าง","เพิ่มพื้นที่ติดอุปกรณ์เสริม"],
+  link:"https://vt.tiktok.com/ZS9aaphwKDj9B-6Y1sP/"},
+ {name:"MOTOTEC Action Camera Mount ที่ยึดกล้อง Action Cam สำหรับมอเตอร์ไซค์",img:"img/mototec-action-cam-mount.jpg",price:522.34,was:1278,
+  review:"ที่ยึดกล้องแอคชั่นแคม เช่น Insta360 กับมอเตอร์ไซค์ ร้าน Mall รีวิว 5.0/5 จาก 159 รีวิว ขายแล้วกว่า 2,200 ชิ้น ลูกค้าบอกว่าชิ้นงานสวย สมราคา วัสดุอะลูมิเนียมแข็งแรง มีแบบติดแฮนด์และแบบติดรูกระจกให้เลือก",
+  points:["วัสดุอะลูมิเนียม แข็งแรง","ข้อต่อบอลปรับมุมได้","มีแบบติดแฮนด์และติดรูกระจก"],
+  link:"https://vt.tiktok.com/ZS9aapPArS3FF-nwYlU/"},
+ {name:"MOTOTEC MT-BA02 บาร์เสริมสั้น ติดรูกระจกมอเตอร์ไซค์",img:"img/mototec-mt-ba02.jpg",price:143.2,was:358,
+  review:"บาร์เสริมสั้นสีดำ ติดกับรูกระจกมองข้าง มีรูเกลียวสำหรับยึดอุปกรณ์ เหมาะใช้ติดที่จับมือถือเพิ่ม ราคาเบาที่สุดในร้าน ส่งฟรีและเก็บเงินปลายทางได้",
+  points:["ติดรูกระจกได้เลย","มีรูเกลียวยึดอุปกรณ์","ราคาเบา"],
+  link:"https://vt.tiktok.com/ZS9aapX51aPMn-IZ5lB/"},
+ {name:"MOTOTEC MT-B10 Charger ที่ชาร์จแบตโทรศัพท์มอเตอร์ไซค์",img:"img/mototec-mt-b10.jpg",price:373.06,was:858,
+  review:"หัวชาร์จมือถือติดแฮนด์มอเตอร์ไซค์ มีฝาปิดช่องชาร์จ ต่อสายกับแบตรถ ร้าน Mall รีวิว 5.0/5 จาก 357 รีวิว ขายแล้วกว่า 1,900 ชิ้น ลูกค้าบอกว่าตรงปก ติดตั้งง่าย ชาร์จไว สายไฟดูทนทาน",
+  points:["ติดแฮนด์บาร์ มีฝาปิดช่องชาร์จ","ชาร์จไว ใช้งานสะดวก","สายไฟพร้อมขั้วต่อแบตมาให้"],
+  link:"https://vt.tiktok.com/ZS9aashD2UyTj-d4O3U/"},
+ {name:"MOTOTEC MT-HB2 บาร์เสริมยาว ขนาด 22 มม. อุปกรณ์เสริมแฮนด์มอเตอร์ไซค์",img:"img/mototec-mt-hb2.jpg",price:653.65,was:1538,
+  review:"บาร์เสริมแบบตรง ยึดด้วยแคลมป์สองข้าง มีประแจมาให้ในชุด จากร้าน Mall รีวิว 5.0/5 ลูกค้าบอกว่าคุณภาพดี เท่ ติดตั้งง่ายมาก เข้ากับแฮนด์ 22 มม. สินค้าตรงปก แพ็กมาดี",
+  points:["ขนาด 22 มม.","มีประแจในชุด","ติดตั้งง่าย"],
+  link:"https://vt.tiktok.com/ZS9aasHFKMNPK-mdYb9/"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const baht=n=>"฿"+n.toLocaleString("th-TH",{maximumFractionDigits:2});
+document.getElementById("list").innerHTML=products.map(p=>`
+<article class="card">
+ <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
+ <div class="body">
+  <h2>${esc(p.name)}</h2>
+  <div class="price"><span class="now">${baht(p.price)}</span>${p.was?`<span class="was">${baht(p.was)}</span><span class="off">-${Math.round((1-p.price/p.was)*100)}%</span>`:""}</div>
+  <p class="rev">${esc(p.review)}</p>
+  <ul class="pts">${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener">ดูสินค้าใน TikTok Shop</a>
+ </div>
+</article>`).join("");
+}
+</script>
+</body>
+</html>
